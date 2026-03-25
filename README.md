@@ -9,3 +9,9 @@ Tested on Win/Mac/Linux (windows ver is checked using [jank-win](https://github.
 ```bash
 $ lein run
 ```
+
+## Dev
+
+```bash
+$ clang++ -shared -o lib/libmylib.dll cpp_src/mylib.cpp
+```

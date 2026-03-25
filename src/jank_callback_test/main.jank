@@ -3,13 +3,20 @@
 (cpp/raw "
 
 #include <iostream>
+#include <mylib.hpp>
+          
+jank::runtime::oref<jank::runtime::object> my_obj;
 
 void func1(){          
   std::cout << \"Hello function pointer (C++) !\" << std::endl;
 }
           
-void call_jank_func(jank::runtime::oref<jank::runtime::object> obj){
-  dynamic_call(obj);
+void set_my_obj(jank::runtime::oref<jank::runtime::object> obj){
+    my_obj = obj;
+}
+          
+void call_my_obj(){
+  dynamic_call(my_obj);
 }
 
 void call_cpp_func(void (*fp)()){
@@ -21,5 +28,6 @@ void call_cpp_func(void (*fp)()){
   (println "hello from jank callback!"))
 
 (defn -main [& args]
-  (cpp/call_cpp_func cpp/func1)
-  (cpp/call_jank_func hello))
+  (cpp/mylib.call cpp/func1)
+  (cpp/set_my_obj hello)
+  (cpp/mylib.call cpp/call_my_obj))
